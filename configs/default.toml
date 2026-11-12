@@ -1,0 +1,53 @@
+# Provisional Stage 1 values. Replace with the agreed implementation contract
+# when it is available. Units are SI unless the field name specifies dB.
+
+[task]
+min_input_bytes = 250000
+max_input_bytes = 2000000
+min_cycles_per_byte = 500.0
+max_cycles_per_byte = 2000.0
+output_size_bytes = 10000
+deadline_multiplier = 2.0
+episode_timeout_s = 10.0
+
+[computing]
+user_cpu_frequency_hz = 1000000000.0
+edge_cpu_frequency_hz = 10000000000.0
+cpu_power_w = 1.0
+idle_power_w = 0.1
+
+[wireless]
+bandwidth_hz = 1000000.0
+transmit_power_w = 0.2
+noise_spectral_density_w_per_hz = 3.981071705534986e-21
+noise_figure_db = 7.0
+channel_slot_duration_s = 0.01
+channel_std_dev_db = 8.0
+temporal_correlation = 0.9
+phy_efficiency = 0.8
+
+[wireless.path_loss]
+reference_distance_m = 1.0
+reference_loss_db = 40.0
+path_loss_exponent = 3.5
+
+[observation]
+observation_noise_std_dev_db = 2.0
+initial_observation_age_s = 0.0
+
+[query]
+request_size_bytes = 256
+response_size_bytes = 512
+server_processing_delay_s = 0.01
+propagation_delay_s = 0.005
+max_queries_per_task = 3
+
+[evaluation]
+random_seeds = [1, 2, 3, 4, 5]
+tasks_per_seed = 100
+deadline_penalty = 10.0
+latency_weight = 1.0
+energy_weight = 0.1
+communication_weight = 0.1
+energy_normalization_j = 1.0
+communication_normalization_bytes = 1024.0

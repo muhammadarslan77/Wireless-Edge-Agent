@@ -1,0 +1,170 @@
+{
+  "input": "C:\\Users\\Muhammad Arslan\\Documents\\ChatGPT\\Wireless Edge Agent\\reports\\MCSL_Weekly_Research_Report_2026-11-05.docx",
+  "fonts_by_char_count": {
+    "Arial": 3487
+  },
+  "direct_run_formatting_runs": 105,
+  "direct_paragraph_formatting_paragraphs": 13,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 2,
+      "text": "Weekly Research Report   \uc8fc\uac04 \uc5f0\uad6c \ubcf4\uace0\uc11c",
+      "style": "Normal"
+    },
+    {
+      "para_index": 7,
+      "text": "3. Papers and manuscripts  \ub17c\ubb38 \ubc0f \uc6d0\uace0 \ud604\ud669",
+      "style": "Normal"
+    },
+    {
+      "para_index": 10,
+      "text": "5. Plan for next week  \ub2e4\uc74c \uc8fc \uacc4\ud68d",
+      "style": "Normal"
+    },
+    {
+      "para_index": 12,
+      "text": "7. Meeting record  \uba74\ub2f4 \uae30\ub85d",
+      "style": "Normal"
+    },
+    {
+      "para_index": 14,
+      "text": "Name",
+      "style": "Normal"
+    },
+    {
+      "para_index": 17,
+      "text": "Program",
+      "style": "Normal"
+    },
+    {
+      "para_index": 20,
+      "text": "Report period",
+      "style": "Normal"
+    },
+    {
+      "para_index": 23,
+      "text": "Meeting date / time",
+      "style": "Normal"
+    },
+    {
+      "para_index": 26,
+      "text": "Supervisor",
+      "style": "Normal"
+    },
+    {
+      "para_index": 29,
+      "text": "Overall progress",
+      "style": "Normal"
+    },
+    {
+      "para_index": 32,
+      "text": "Task",
+      "style": "Normal"
+    },
+    {
+      "para_index": 34,
+      "text": "What I did",
+      "style": "Normal"
+    },
+    {
+      "para_index": 36,
+      "text": "Hours",
+      "style": "Normal"
+    },
+    {
+      "para_index": 38,
+      "text": "Status",
+      "style": "Normal"
+    },
+    {
+      "para_index": 51,
+      "text": "Paper / thesis title",
+      "style": "Normal"
+    },
+    {
+      "para_index": 53,
+      "text": "Target venue",
+      "style": "Normal"
+    },
+    {
+      "para_index": 55,
+      "text": "Status",
+      "style": "Normal"
+    },
+    {
+      "para_index": 57,
+      "text": "Next deadline",
+      "style": "Normal"
+    },
+    {
+      "para_index": 80,
+      "text": "Task for next week",
+      "style": "Normal"
+    },
+    {
+      "para_index": 82,
+      "text": "Expected output",
+      "style": "Normal"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 1,
+        "text": "MCSL \u00b7 University of Ulsan",
+        "style": "Normal"
+      },
+      {
+        "para_index": 2,
+        "text": "Weekly Research Report   \uc8fc\uac04 \uc5f0\uad6c \ubcf4\uace0\uc11c",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "text": "Bring this report (printed, 1\u20132 pages) to your Friday individual meeting. Email it to the professor by Thursday 18:00.",
+        "style": "Normal"
+      },
+      {
+        "para_index": 4,
+        "text": "1. Work completed this week  \uc774\ubc88 \uc8fc \uc218\ud589 \ub0b4\uc6a9   Experiments, simulations, coding, reading, writing ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 6,
+        "text": "2. Key results  \uc8fc\uc694 \uacb0\uacfc   Numbers, figures, tables. Attach plots on a second page if needed. ",
+        "style": "Normal"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 1,
+        "run_text": "MCSL \u00b7 University of Ulsan",
+        "style": "Normal"
+      },
+      {
+        "para_index": 2,
+        "run_text": "Weekly Research Report",
+        "style": "Normal"
+      },
+      {
+        "para_index": 2,
+        "run_text": "   \uc8fc\uac04 \uc5f0\uad6c \ubcf4\uace0\uc11c",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "run_text": "Bring this report (printed, 1\u20132 pages) to your Friday individual meeting. ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "run_text": "Email it to",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

@@ -1,0 +1,9 @@
+query_cost,observation_age,observation_quality,policy,metric,n_seeds,cells_per_seed,mean,standard_deviation,ci95_low,ci95_high
+low,fresh,accurate,information_aware_agent,query_frequency,30,4,0.0,0.0,0.0,0.0
+low,fresh,noisy,information_aware_agent,query_frequency,30,4,0.0,0.0,0.0,0.0
+low,outdated,accurate,information_aware_agent,query_frequency,30,4,0.0,0.0,0.0,0.0
+low,outdated,noisy,information_aware_agent,query_frequency,30,4,0.0,0.0,0.0,0.0
+high,fresh,accurate,information_aware_agent,query_frequency,30,4,0.0,0.0,0.0,0.0
+high,fresh,noisy,information_aware_agent,query_frequency,30,4,0.0,0.0,0.0,0.0
+high,outdated,accurate,information_aware_agent,query_frequency,30,4,0.0,0.0,0.0,0.0
+high,outdated,noisy,information_aware_agent,query_frequency,30,4,0.0,0.0,0.0,0.0

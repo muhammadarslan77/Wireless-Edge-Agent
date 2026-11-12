@@ -1,0 +1,11 @@
+average_channel,policy,metric,n_seeds,cells_per_seed,mean,standard_deviation,ci95_low,ci95_high,factor,level,observation_quality,observation_age,query_cost,deadline
+poor,information_aware_agent,deadline_success_rate,30,16,0.5,0.0,0.5,0.5,average_channel,poor,,,,
+good,information_aware_agent,deadline_success_rate,30,16,0.5,0.0,0.5,0.5,average_channel,good,,,,
+,information_aware_agent,deadline_success_rate,30,16,0.5,0.0,0.5,0.5,observation_quality,accurate,accurate,,,
+,information_aware_agent,deadline_success_rate,30,16,0.5,0.0,0.5,0.5,observation_quality,noisy,noisy,,,
+,information_aware_agent,deadline_success_rate,30,16,0.5,0.0,0.5,0.5,observation_age,fresh,,fresh,,
+,information_aware_agent,deadline_success_rate,30,16,0.5,0.0,0.5,0.5,observation_age,outdated,,outdated,,
+,information_aware_agent,deadline_success_rate,30,16,0.5,0.0,0.5,0.5,query_cost,low,,,low,
+,information_aware_agent,deadline_success_rate,30,16,0.5,0.0,0.5,0.5,query_cost,high,,,high,
+,information_aware_agent,deadline_success_rate,30,16,0.0,0.0,0.0,0.0,deadline,strict,,,,strict
+,information_aware_agent,deadline_success_rate,30,16,1.0,0.0,1.0,1.0,deadline,relaxed,,,,relaxed

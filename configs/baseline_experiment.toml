@@ -1,0 +1,12 @@
+# Small reproducible Stage 5 comparison.
+[experiment]
+seeds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+tasks_per_seed = 20
+channel_mean_snr_db = [-5.0, 15.0]
+deadline_modes = ["strict", "relaxed"]
+observation_age_s = 0.02
+observation_noise_std_dev_db = 1.0
+channel_pre_history_s = 0.05
+raw_output = "results/raw/baseline_tasks.csv"
+summary_output = "results/summaries/baseline_summary.csv"
+figure_output = "results/figures/baseline_comparison.png"

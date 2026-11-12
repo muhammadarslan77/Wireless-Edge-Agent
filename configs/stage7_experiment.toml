@@ -1,0 +1,31 @@
+# Recommended final Stage 7 complete factorial design.
+# For a pilot, reduce seeds and/or tasks_per_seed; keep all five factors at both levels.
+[experiment]
+seeds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+tasks_per_seed = 100
+policies = ["always_local", "always_edge", "estimated_completion_time", "cost_aware_no_query", "information_aware_agent"]
+reference_policy = "information_aware_agent"
+decision_margin = 0.0
+channel_pre_history_s = 0.5
+output_dir = "results/stage7"
+
+[factors]
+average_channel = ["poor", "good"]
+observation_quality = ["accurate", "noisy"]
+observation_age = ["fresh", "outdated"]
+query_cost = ["low", "high"]
+deadline = ["strict", "relaxed"]
+
+# Low query cost uses the project's Stage 1 defaults.
+[query_cost.low]
+request_size_bytes = 256
+response_size_bytes = 512
+server_processing_delay_s = 0.01
+
+# High query cost applies a fourfold increase to signaling bytes and server delay.
+# Propagation delay remains fixed at the configured network value to avoid
+# changing task-execution propagation when only query cost is varied.
+[query_cost.high]
+request_size_bytes = 1024
+response_size_bytes = 2048
+server_processing_delay_s = 0.04
