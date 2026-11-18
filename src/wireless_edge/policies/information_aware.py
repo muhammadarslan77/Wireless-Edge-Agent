@@ -33,6 +33,17 @@ class InformationAwareDecision:
     posterior_belief: GaussianChannelBelief
 
 
+@dataclass(frozen=True, slots=True)
+class _HypotheticalQueryPlan:
+    completed: bool
+    measurement_timestamp_s: float | None
+    receipt_timestamp_s: float
+    elapsed_s: float
+    request_bytes: int
+    response_bytes: int
+    energy_j: float
+
+
 class InformationAwarePolicy:
     """One-query VOI policy followed by a belief-based local/edge choice.
 
@@ -197,53 +208,135 @@ class InformationAwarePolicy:
         )
         return ("edge", edge) if edge < local else ("local", local)
 
-    def _query_plan(self, policy_input: PolicyInput, belief: GaussianChannelBelief):
+    def _query_plan(self, policy_input: PolicyInput, snr_db: float) -> _HypotheticalQueryPlan:
+        """Plan one frozen-SNR query transaction, clipped stage by stage at H."""
         c = self._config
-        request_bytes = c.query.request_size_bytes
-        response_bytes = c.query.response_size_bytes
-        duration = energy = 0.0
-        for snr_db, weight in self._quadrature(belief.mean_snr_db, belief.variance_db2):
-            public = policy_input.public_config
-            rate = effective_transmission_rate_bps(public.phy_efficiency, public.bandwidth_hz, snr_db)
-            request_s = request_bytes * 8.0 / rate
-            response_s = response_bytes * 8.0 / rate
-            query_s = request_s + response_s + c.query.server_processing_delay_s + 2.0 * public.propagation_delay_s
-            query_energy_scenario = c.wireless.transmit_power_w * request_s + c.computing.idle_power_w * max(0.0, query_s - request_s)
-            duration += weight * query_s
-            energy += weight * query_energy_scenario
-        # Integrate the actual request path at the same quadrature nodes for a
-        # better expected measurement timestamp than a single-SNR shortcut.
-        request_mean = 0.0
-        response_mean = 0.0
-        for snr_db, weight in self._quadrature(belief.mean_snr_db, belief.variance_db2):
-            rate = effective_transmission_rate_bps(
-                policy_input.public_config.phy_efficiency,
-                policy_input.public_config.bandwidth_hz, snr_db,
-            )
-            request_mean += weight * request_bytes * 8.0 / rate
-            response_mean += weight * response_bytes * 8.0 / rate
-        measurement_s = policy_input.observation_timestamp_s + request_mean + policy_input.public_config.propagation_delay_s + c.query.server_processing_delay_s
-        receipt_s = measurement_s + response_mean + policy_input.public_config.propagation_delay_s
-        return duration, energy, request_bytes + response_bytes, measurement_s, receipt_s
+        public = policy_input.public_config
+        start_s = policy_input.observation_timestamp_s
+        horizon_s = policy_input.task_info.arrival_time_s + c.task.episode_timeout_s
+        now_s = start_s
+        request_bytes = 0
+        response_bytes = 0
+        measurement_s: float | None = None
+        request_airtime_s = 0.0
+        idle_elapsed_s = 0.0
+        rate_bps = effective_transmission_rate_bps(
+            public.phy_efficiency, public.bandwidth_hz, snr_db
+        )
 
-    def _expected_query_cost(self, policy_input: PolicyInput, belief: GaussianChannelBelief):
-        c = self._config
-        query_duration, query_energy, query_bytes, measurement_s, receipt_s = self._query_plan(policy_input, belief)
-        measurement_prior = belief.predict(measurement_s)
-        observation_variance = measurement_prior.variance_db2 + policy_input.public_config.observation_noise_std_dev_db**2
-        expected = 0.0
-        for value, weight in self._quadrature(measurement_prior.mean_snr_db, observation_variance):
-            posterior = belief.update(
-                value,
-                measurement_timestamp_s=measurement_s,
-                noise_variance_db2=policy_input.public_config.observation_noise_std_dev_db**2,
-            ).predict(receipt_s)
-            _, best = self._best_action(
-                policy_input, posterior, receipt_s, query_energy_j=query_energy,
-                query_bytes=query_bytes,
+        def consume(duration_s: float) -> tuple[float, bool]:
+            nonlocal now_s
+            remaining_s = max(0.0, horizon_s - now_s)
+            used_s = min(duration_s, remaining_s)
+            now_s += used_s
+            return used_s, duration_s <= remaining_s
+
+        def delivered_bytes(configured_bytes: int, elapsed_s: float, complete: bool) -> int:
+            if complete:
+                return configured_bytes
+            return min(configured_bytes, math.floor(rate_bps * elapsed_s / 8.0))
+
+        # Stage 1: request uplink transmission.
+        request_duration_s = c.query.request_size_bytes * 8.0 / rate_bps
+        used_s, complete = consume(request_duration_s)
+        request_airtime_s = used_s
+        request_bytes = delivered_bytes(c.query.request_size_bytes, used_s, complete)
+        if not complete:
+            energy = (
+                c.wireless.transmit_power_w * request_airtime_s
+                + c.computing.idle_power_w * idle_elapsed_s
             )
-            expected += weight * best
-        return expected, (query_duration, query_energy, query_bytes, measurement_s, receipt_s)
+            return _HypotheticalQueryPlan(
+                False, None, now_s, now_s - start_s, request_bytes, 0, energy
+            )
+
+        # Stages 2 and 3: uplink propagation, then server processing.
+        for duration_s in (public.propagation_delay_s, c.query.server_processing_delay_s):
+            used_s, complete = consume(duration_s)
+            idle_elapsed_s += used_s
+            if not complete:
+                energy = (
+                    c.wireless.transmit_power_w * request_airtime_s
+                    + c.computing.idle_power_w * idle_elapsed_s
+                )
+                return _HypotheticalQueryPlan(
+                    False, None, now_s, now_s - start_s,
+                    request_bytes, 0, energy,
+                )
+
+        # A measurement exists only after the request path and server work.
+        measurement_s = now_s
+
+        # Stage 4: response downlink transmission.
+        response_duration_s = c.query.response_size_bytes * 8.0 / rate_bps
+        used_s, complete = consume(response_duration_s)
+        idle_elapsed_s += used_s
+        response_bytes = delivered_bytes(c.query.response_size_bytes, used_s, complete)
+        if not complete:
+            energy = (
+                c.wireless.transmit_power_w * request_airtime_s
+                + c.computing.idle_power_w * idle_elapsed_s
+            )
+            return _HypotheticalQueryPlan(
+                False, measurement_s, now_s, now_s - start_s,
+                request_bytes, response_bytes, energy,
+            )
+
+        # Stage 5: final propagation. A measurement without a fully returned
+        # response is not an observation available to the agent.
+        used_s, complete = consume(public.propagation_delay_s)
+        idle_elapsed_s += used_s
+        energy = (
+            c.wireless.transmit_power_w * request_airtime_s
+            + c.computing.idle_power_w * idle_elapsed_s
+        )
+        return _HypotheticalQueryPlan(
+            complete, measurement_s, now_s, now_s - start_s,
+            request_bytes, response_bytes, energy,
+        )
+
+    def _expected_query_cost(self, policy_input: PolicyInput, belief: GaussianChannelBelief) -> float:
+        """Integrate successful and failed query outcomes over both beliefs."""
+        c = self._config
+        horizon_s = policy_input.task_info.arrival_time_s + c.task.episode_timeout_s
+        expected = 0.0
+        for snr_db, snr_weight in self._quadrature(belief.mean_snr_db, belief.variance_db2):
+            plan = self._query_plan(policy_input, snr_db)
+            query_bytes = plan.request_bytes + plan.response_bytes
+            if not plan.completed:
+                # A failed query has no usable observation. The policy is
+                # evaluated as a drop at H, charging only query resources
+                # consumed before termination through the existing P0 cost.
+                at_horizon = belief.predict(horizon_s)
+                _, failure_cost = self._best_action(
+                    policy_input, at_horizon, horizon_s,
+                    query_energy_j=plan.energy_j, query_bytes=query_bytes,
+                )
+                expected += snr_weight * failure_cost
+                continue
+
+            assert plan.measurement_timestamp_s is not None
+            measurement_prior = belief.predict(plan.measurement_timestamp_s)
+            observation_variance = (
+                measurement_prior.variance_db2
+                + policy_input.public_config.observation_noise_std_dev_db**2
+            )
+            conditional_cost = 0.0
+            for value, observation_weight in self._quadrature(
+                measurement_prior.mean_snr_db, observation_variance
+            ):
+                posterior = belief.update(
+                    value,
+                    measurement_timestamp_s=plan.measurement_timestamp_s,
+                    noise_variance_db2=policy_input.public_config.observation_noise_std_dev_db**2,
+                ).predict(plan.receipt_timestamp_s)
+                _, best = self._best_action(
+                    policy_input, posterior, plan.receipt_timestamp_s,
+                    query_energy_j=plan.energy_j, query_bytes=query_bytes,
+                )
+                conditional_cost += observation_weight * best
+            expected += snr_weight * conditional_cost
+        return expected
 
     def decide(self, policy_input: PolicyInput, query_tool: QueryTool | None = None) -> InformationAwareDecision:
         task = policy_input.task_info
@@ -253,7 +346,7 @@ class InformationAwarePolicy:
             0.0, now_s - policy_input.observation.observed_at_s
         )
         _, cost_noquery = self._best_action(policy_input, belief, now_s)
-        cost_query, query_plan = self._expected_query_cost(policy_input, belief)
+        cost_query = self._expected_query_cost(policy_input, belief)
         query_choice = cost_query + self._decision_margin < cost_noquery
         reason = "expected_query_value_exceeds_cost" if query_choice else "query_cost_not_justified"
         query_result = None

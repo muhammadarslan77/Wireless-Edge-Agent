@@ -1,4 +1,5 @@
 from dataclasses import replace
+import math
 from pathlib import Path
 
 import numpy as np
@@ -10,9 +11,10 @@ from wireless_edge.channel import ChannelObservation, generate_channel_trace
 from wireless_edge.environment import EpisodeEnvironment
 from wireless_edge.metrics import TaskOutcome, aggregate_metrics
 from wireless_edge.models import Task
+from wireless_edge.physics import effective_transmission_rate_bps
 from wireless_edge.policies.base import PolicyInput, PublicPolicyConfig
 from wireless_edge.policies.information_aware import InformationAwarePolicy
-from wireless_edge.query_tool import QueryTool
+from wireless_edge.query_tool import QueryResult, QueryTool
 from wireless_edge.verification import verify_episode
 
 
@@ -153,7 +155,7 @@ def test_information_aware_policy_chooses_local_or_edge_and_explains_prediction(
 
 
 def test_query_is_sometimes_justified_and_more_query_cost_reduces_its_value():
-    task = Task(8, 2_000_000, 20_000_000_000, 12.0, 10_000, 0.0)
+    task = Task(8, 2_000_000, 5_000_000_000, 12.0, 10_000, 0.0)
     good_query_cfg = replace(
         CONFIG,
         task=replace(CONFIG.task, episode_timeout_s=25.0),
@@ -417,3 +419,350 @@ def test_non_timeout_action_cost_preserves_full_plan_and_combines_query_cost_onc
         / CONFIG.evaluation.communication_normalization_bytes
     )
     assert predicted == pytest.approx(expected)
+
+
+def test_hypothetical_timeout_compares_bounded_local_and_edge_and_skips_query():
+    cfg = replace(CONFIG, task=replace(CONFIG.task, episode_timeout_s=0.01))
+    task = Task(30, 250_000, 125_000_000, 0.005, 10_000, 0.0)
+    supplied = make_input(
+        cfg, mean=-30.0, sigma=0.0, noise=0.0, rho=0.9,
+        snr=-30.0, task=task,
+    )
+    policy = InformationAwarePolicy(cfg)
+    belief = policy._belief(supplied.observation, supplied.public_config).predict(0.0)
+    local_cost = policy._action_cost(supplied, belief, 0.0, action="local")
+    edge_cost = policy._action_cost(supplied, belief, 0.0, action="edge")
+    local = policy._bounded_execution_accounting(
+        task, "local", -30.0, supplied.public_config, 0.0
+    )
+    edge = policy._bounded_execution_accounting(
+        task, "edge", -30.0, supplied.public_config, 0.0
+    )
+
+    assert local[:2] == pytest.approx((0.01, False))
+    assert local[2] == pytest.approx(0.01)
+    assert edge[0] == pytest.approx(0.01)
+    assert edge[1] is False
+    assert edge[2] == pytest.approx(0.002)
+    assert edge[3] == pytest.approx(1)
+    assert edge_cost < local_cost
+
+    trace = constant_channel(cfg, -30.0)
+    local_result = EpisodeEnvironment(
+        episode_id="query-horizon-local", task=task, config=cfg,
+        channel_trace=trace, observation_seed=30,
+    ).execute("local")
+    edge_result = EpisodeEnvironment(
+        episode_id="query-horizon-edge", task=task, config=cfg,
+        channel_trace=trace, observation_seed=31,
+    ).execute("edge")
+    assert not local_result.completed and local_result.end_time_s == pytest.approx(0.01)
+    assert local_result.device_energy_j == pytest.approx(0.01)
+    assert not edge_result.completed and edge_result.end_time_s == pytest.approx(0.01)
+    input_event = next(event for event in edge_result.events if event.event_type == "input_transmission")
+    assert input_event.completion_status == "timeout_partial"
+    assert input_event.delivered_bytes == pytest.approx(1)
+    assert edge_result.device_energy_j == pytest.approx(0.002)
+    assert local_cost == pytest.approx(realized_objective(task, cfg, local_result))
+    assert edge_cost == pytest.approx(realized_objective(task, cfg, edge_result))
+
+    plan = policy._query_plan(supplied, -30.0)
+    assert not plan.completed
+    assert plan.measurement_timestamp_s is None
+
+    class RecordingPort:
+        calls = 0
+
+        def query(self):
+            self.calls += 1
+            raise AssertionError("query should not be initiated for this fixture")
+
+    port = RecordingPort()
+    decision = policy.decide(supplied, port)
+    assert not decision.query_decision
+    assert decision.action == "edge"
+    assert port.calls == 0
+
+
+def test_hypothetical_query_timeout_is_costed_without_observation_or_posterior():
+    cfg = replace(
+        CONFIG,
+        task=replace(CONFIG.task, episode_timeout_s=0.1),
+        query=replace(CONFIG.query, server_processing_delay_s=1.0),
+    )
+    task = Task(31, 1_000, 5_000_000, 0.05, 100, 0.0)
+    supplied = make_input(
+        cfg, mean=25.0, sigma=8.0, noise=1.0, rho=0.9,
+        snr=25.0, task=task,
+    )
+    policy = InformationAwarePolicy(cfg)
+    belief = policy._belief(supplied.observation, supplied.public_config).predict(0.0)
+    assert belief.variance_db2 > 0.0
+
+    plan = policy._query_plan(supplied, belief.mean_snr_db)
+    assert not plan.completed
+    assert plan.measurement_timestamp_s is None
+    assert plan.receipt_timestamp_s == pytest.approx(0.1)
+    assert plan.elapsed_s == pytest.approx(0.1)
+    assert plan.request_bytes == cfg.query.request_size_bytes
+    assert plan.response_bytes == 0
+    request_duration_s = (
+        cfg.query.request_size_bytes * 8.0
+        / effective_transmission_rate_bps(
+            supplied.public_config.phy_efficiency,
+            supplied.public_config.bandwidth_hz,
+            belief.mean_snr_db,
+        )
+    )
+    assert plan.energy_j == pytest.approx(
+        cfg.wireless.transmit_power_w * request_duration_s
+        + cfg.computing.idle_power_w * (0.1 - request_duration_s)
+    )
+
+    no_query_action, no_query_cost = policy._best_action(supplied, belief, 0.0)
+    query_cost = policy._expected_query_cost(supplied, belief)
+    assert query_cost > no_query_cost
+
+    class RecordingPort:
+        calls = 0
+
+        def query(self):
+            self.calls += 1
+            raise AssertionError("failed hypothetical query must not call the query port")
+
+    port = RecordingPort()
+    decision = policy.decide(supplied, port)
+    assert not decision.query_decision
+    assert decision.expected_cost_with_query > decision.expected_cost_without_query
+    assert decision.action == no_query_action == "local"
+    assert port.calls == 0
+
+
+def test_actual_response_timeout_fallback_ignores_unreturned_measurement_and_charges_once():
+    cfg = replace(
+        CONFIG,
+        task=replace(CONFIG.task, episode_timeout_s=25.0),
+        query=replace(CONFIG.query, request_size_bytes=32, response_size_bytes=32,
+                      server_processing_delay_s=0.0, propagation_delay_s=0.0001),
+        observation=replace(CONFIG.observation, initial_observation_age_s=0.5,
+                            observation_noise_std_dev_db=4.0),
+        evaluation=replace(CONFIG.evaluation, deadline_penalty=1_000.0,
+                           communication_normalization_bytes=1e9),
+    )
+    task = Task(32, 2_000_000, 5_000_000_000, 12.0, 10_000, 0.0)
+    supplied = make_input(
+        cfg, mean=10.0, sigma=15.0, noise=4.0, rho=0.9,
+        snr=10.0, age=0.5, task=task,
+    )
+
+    class TimedOutResponsePort:
+        calls = 0
+
+        def query(self):
+            self.calls += 1
+            return QueryResult(
+                observation=None,
+                measurement_timestamp_s=24.99,
+                response_receipt_timestamp_s=25.0,
+                actual_query_latency_s=25.0,
+                request_bytes=32,
+                response_bytes=7,
+                query_energy_j=0.25,
+                query_events=(),
+                completed=False,
+            )
+
+    port = TimedOutResponsePort()
+    policy = InformationAwarePolicy(cfg)
+    initial_belief = policy._belief(supplied.observation, supplied.public_config).predict(0.0)
+    action_cost_calls = []
+    original_action_cost = policy._action_cost
+
+    def record_action_cost(*args, **kwargs):
+        action_cost_calls.append((args, kwargs))
+        return original_action_cost(*args, **kwargs)
+
+    policy._action_cost = record_action_cost
+    decision = policy.decide(supplied, port)
+
+    assert decision.query_decision
+    assert port.calls == 1
+    assert decision.query_result is not None
+    assert not decision.query_result.completed
+    assert decision.query_result.measurement_timestamp_s == pytest.approx(24.99)
+    assert decision.query_result.observation is None
+    assert decision.posterior_belief.mean_snr_db == pytest.approx(
+        initial_belief.predict(25.0).mean_snr_db
+    )
+    assert decision.posterior_belief.variance_db2 == pytest.approx(
+        initial_belief.predict(25.0).variance_db2
+    )
+    assert action_cost_calls[-1][0][2] == pytest.approx(25.0)
+    assert action_cost_calls[-1][1]["query_energy_j"] == pytest.approx(0.25)
+    assert action_cost_calls[-1][1]["query_bytes"] == 39
+
+    at_horizon = initial_belief.predict(25.0)
+    charged_once = policy._action_cost(
+        supplied, at_horizon, 25.0, query_energy_j=0.25,
+        query_bytes=39, action=decision.action,
+    )
+    no_query_charge = policy._action_cost(
+        supplied, at_horizon, 25.0, action=decision.action,
+    )
+    expected_increment = (
+        cfg.evaluation.energy_weight * 0.25 / cfg.evaluation.energy_normalization_j
+        + cfg.evaluation.communication_weight * 39
+        / cfg.evaluation.communication_normalization_bytes
+    )
+    assert charged_once - no_query_charge == pytest.approx(expected_increment)
+
+
+def test_hypothetical_query_success_at_horizon_then_task_hard_drops():
+    cfg = replace(
+        CONFIG,
+        task=replace(CONFIG.task, episode_timeout_s=1.0),
+        wireless=replace(CONFIG.wireless, bandwidth_hz=8_000.0, phy_efficiency=1.0),
+        query=replace(CONFIG.query, request_size_bytes=125, response_size_bytes=125,
+                      server_processing_delay_s=0.5, propagation_delay_s=0.125),
+    )
+    task = Task(40, 1_000, 1_000_000_000, 0.5, 100, 0.0)
+    supplied = make_input(
+        cfg, mean=0.0, sigma=0.0, noise=0.0, rho=0.9,
+        snr=0.0, task=task,
+    )
+    policy = InformationAwarePolicy(cfg)
+
+    # At 0 dB, R = 8,000 bit/s. Each 125-byte transfer takes exactly
+    # 0.125 s; the five stages total 1.0 s using binary-exact durations.
+    plan = policy._query_plan(supplied, 0.0)
+    assert plan.completed
+    assert plan.elapsed_s == 1.0
+    assert plan.measurement_timestamp_s == 0.75
+    assert plan.receipt_timestamp_s == 1.0
+    assert plan.request_bytes == 125
+    assert plan.response_bytes == 125
+    assert plan.energy_j == pytest.approx(
+        cfg.wireless.transmit_power_w * 0.125
+        + cfg.computing.idle_power_w * 0.875
+    )
+
+    trace = constant_channel(cfg, 0.0)
+    env = EpisodeEnvironment(
+        episode_id="query-exact-horizon", task=task, config=cfg,
+        channel_trace=trace, observation_seed=40,
+    )
+    query = QueryTool(env.query_port).query()
+    assert query.completed
+    assert query.observation is not None
+    assert query.response_receipt_timestamp_s == 1.0
+    assert query.actual_query_latency_s == 1.0
+    assert query.request_bytes == 125
+    assert query.response_bytes == 125
+    assert sum(event.energy_j for event in query.query_events) == pytest.approx(
+        query.query_energy_j
+    )
+
+    # Query completion and task completion are separate outcomes: execution
+    # begins at H, has zero remaining time, and is dropped there.
+    result = env.execute("local")
+    report = verify_episode(task=task, config=cfg, channel_trace=trace, result=result)
+    assert report.verified, report.errors
+    assert report.hard_timeout and report.dropped
+    assert not result.completed and not result.deadline_met
+    assert result.completion_status == "timeout"
+    assert result.elapsed_time_s == 1.0
+    local_event = next(event for event in result.events if event.event_type == "local_computation")
+    assert local_event.start_time_s == 1.0
+    assert local_event.end_time_s == 1.0
+    assert local_event.energy_j == 0.0
+    assert result.device_energy_j == pytest.approx(query.query_energy_j)
+
+    metrics = aggregate_metrics([TaskOutcome(task, result)], cfg.evaluation)
+    assert metrics.deadline_success_rate == 0.0
+    assert metrics.deadline_miss_rate == 1.0
+    assert metrics.mean_latency_s == 1.0
+    assert metrics.communication_bits_per_task == (125 + 125) * 8
+    assert metrics.device_energy_j_per_task == pytest.approx(query.query_energy_j)
+    non_penalty_cost = (
+        cfg.evaluation.latency_weight * 1.0
+        + cfg.evaluation.energy_weight * query.query_energy_j / cfg.evaluation.energy_normalization_j
+        + cfg.evaluation.communication_weight * 250 / cfg.evaluation.communication_normalization_bytes
+    )
+    assert metrics.objective_value - non_penalty_cost == pytest.approx(
+        cfg.evaluation.deadline_penalty
+    )
+
+
+def test_hypothetical_partial_response_counts_only_whole_delivered_bytes(monkeypatch):
+    cfg = replace(
+        CONFIG,
+        task=replace(CONFIG.task, episode_timeout_s=1.0),
+        wireless=replace(CONFIG.wireless, bandwidth_hz=8_000.0, phy_efficiency=1.0),
+        query=replace(CONFIG.query, request_size_bytes=125, response_size_bytes=1_000,
+                      server_processing_delay_s=0.125, propagation_delay_s=0.125),
+    )
+    task = Task(41, 1_000, 1_000_000_000, 0.5, 100, 0.0)
+    supplied = make_input(
+        cfg, mean=0.0, sigma=0.0, noise=0.0, rho=0.9,
+        snr=0.0, task=task,
+    )
+    policy = InformationAwarePolicy(cfg)
+    belief = policy._belief(supplied.observation, supplied.public_config).predict(0.0)
+    plan = policy._query_plan(supplied, 0.0)
+
+    independently_calculated_rate_bps = (
+        supplied.public_config.phy_efficiency
+        * supplied.public_config.bandwidth_hz
+        * math.log2(1.0 + 10.0 ** (0.0 / 10.0))
+    )
+    request_duration_s = cfg.query.request_size_bytes * 8.0 / independently_calculated_rate_bps
+    response_start_s = (
+        request_duration_s
+        + cfg.query.propagation_delay_s
+        + cfg.query.server_processing_delay_s
+    )
+    elapsed_response_s = cfg.task.episode_timeout_s - response_start_s
+    expected_response_bytes = min(
+        cfg.query.response_size_bytes,
+        math.floor(independently_calculated_rate_bps * elapsed_response_s / 8.0),
+    )
+    assert independently_calculated_rate_bps == 8_000.0
+    assert response_start_s == 0.375
+    assert elapsed_response_s == 0.625
+    assert expected_response_bytes == 625
+
+    assert not plan.completed
+    assert plan.measurement_timestamp_s == response_start_s
+    assert plan.receipt_timestamp_s == cfg.task.episode_timeout_s
+    assert plan.elapsed_s == cfg.task.episode_timeout_s
+    assert plan.request_bytes == cfg.query.request_size_bytes
+    assert plan.response_bytes == expected_response_bytes
+    assert 0 < plan.response_bytes < cfg.query.response_size_bytes
+    expected_energy_j = (
+        cfg.wireless.transmit_power_w * request_duration_s
+        + cfg.computing.idle_power_w * (
+            cfg.query.propagation_delay_s
+            + cfg.query.server_processing_delay_s
+            + elapsed_response_s
+        )
+    )
+    assert expected_energy_j == pytest.approx(0.1125)
+    assert plan.energy_j == pytest.approx(expected_energy_j)
+
+    # The response stage timed out, so final downlink propagation was never
+    # reached. A failed query may retain its internal measurement timestamp,
+    # but must not update the policy belief or form a posterior from it.
+    def reject_measurement_update(*args, **kwargs):
+        raise AssertionError("failed hypothetical query must not form a posterior")
+
+    monkeypatch.setattr(GaussianChannelBelief, "update", reject_measurement_update)
+    expected_cost = policy._expected_query_cost(supplied, belief)
+    expected_cost_from_delivered_resources = (
+        cfg.evaluation.deadline_penalty
+        + cfg.evaluation.latency_weight * cfg.task.episode_timeout_s
+        + cfg.evaluation.energy_weight * expected_energy_j / cfg.evaluation.energy_normalization_j
+        + cfg.evaluation.communication_weight
+        * (cfg.query.request_size_bytes + expected_response_bytes)
+        / cfg.evaluation.communication_normalization_bytes
+    )
+    assert expected_cost == pytest.approx(expected_cost_from_delivered_resources)
