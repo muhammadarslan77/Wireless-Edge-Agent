@@ -1,0 +1,44 @@
+{
+  "commit": "51312105a350894a51c723aa2955798ba58910aa",
+  "command": "python results/workload_competition_sprint14/run_workload_competition.py",
+  "start_utc": "2026-12-02T18:31:24.888302+09:00",
+  "finish_utc": "2026-12-02T18:31:28.007322+09:00",
+  "python": "3.13.14",
+  "numpy": "2.4.6",
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "paired_records": 4050,
+  "executions": 8100,
+  "verifier_passes": 8100,
+  "verifier_failures": 0,
+  "max_closure_error": 3.552713678800501E-15,
+  "seed_recipe": "Sprint 2 SeedSequence([seed, payload_cycle_index, repetition, purpose]); payload-major index starts at zero",
+  "base_config_sha256": "6088c0d835b8c29b4a1eeee761710697122ac8f05cdeb7734b0b552a513e66a2",
+  "simulator_tree_git_hash": "9a5702023197d8ab2e7afd84824982c18bd560c1",
+  "sprint2_helper_sha256": "17d1c900da27a139b1634ead98bfe0f5d40e3cb8df76a6de0474d55fefc3cf13",
+  "sha256": {
+    "competition_config.toml": "8968097e2bc825a1e14dabf8cf2995e67650860c8989c5c2dca237fc8c6f98f3",
+    "run_workload_competition.py": "8fb19892a69e3f773d533f8a58bf94138e66916dcb4499ace4457a6e3db66347",
+    "raw_paired_results.csv": "a38ef059532f02972e0c6b647597e9145ce7dc8a21fc79e9cf5da40de6ed6198",
+    "competition_summary.csv": "a66d2e92ea99834a6bf16bda6027f800061f15e659f72489064c978d7ab7e745",
+    "channel_preference_switches.csv": "d9c4900d598ff6e246b50a12c440dcdb43954f397d2812775d70d570005b512f",
+    "sprint14_report.md": "19e06ad605b504db4d1716b2138234a22b1de57b465954350c6ee26d3fc0439b"
+  },
+  "selected_profiles": [
+    [
+      64,
+      4,
+      0.75
+    ],
+    [
+      64,
+      2,
+      0.75
+    ]
+  ]
+}

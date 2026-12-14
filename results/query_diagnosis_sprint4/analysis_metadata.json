@@ -1,0 +1,53 @@
+{
+  "command": "python results/query_diagnosis_sprint4/analyze_query_outcomes.py",
+  "component_rows": 6400,
+  "elapsed_seconds": 1.9757324000820518,
+  "exit_status": 0,
+  "finished_utc": "2026-11-25T09:39:27.338707+00:00",
+  "input_hashes": {
+    "paired_comparison.csv": "464a46e802e8b41792125a19e40476702091081fcd7c1e722b38e3cc1e8be0a4",
+    "query_behavior.csv": "229148e0b754a5199489844c024c3a06fb2710f6e5f68b4d2f34242879241a33",
+    "raw_policy_results.csv": "d6e1011df78fbda352f56c01b856087a959f569a99d143fc5946dd94f36ee766"
+  },
+  "maximum_absolute_objective_closure_residual": 5.329070518200751e-15,
+  "objective": {
+    "communication_normalization_bytes": 1024.0,
+    "communication_weight": 0.1,
+    "deadline_penalty": 10.0,
+    "energy_normalization_j": 1.0,
+    "energy_weight": 0.1,
+    "latency_weight": 1.0
+  },
+  "objective_component_closure_tolerance": 1e-09,
+  "outputs": {
+    "expected_vs_realized_advantage.csv": {
+      "bytes": 8141,
+      "sha256": "7070157f47683e42a4dcbe4363d5145b956329eab61ed3d4a12bb4638ca73e9b"
+    },
+    "paired_objective_components.csv": {
+      "bytes": 2132,
+      "sha256": "732df468da1d2f3cbfe0b5109595851140435ea23f4149c414cd8012cacee0fb"
+    },
+    "paired_objective_components_per_episode.csv": {
+      "bytes": 1251198,
+      "sha256": "ff4e5eace4c3e06581791347dc7a70c305db35ec6c8aec626b57afac2f71f145"
+    },
+    "query_action_transitions.csv": {
+      "bytes": 1652,
+      "sha256": "0b71dc94b6312557f9356071a2b1a9babd2de8fb04dab770122b0f4fb9ae2f70"
+    },
+    "query_deadline_diagnosis.csv": {
+      "bytes": 1312,
+      "sha256": "2ff22196aa9dafdc8632286e8fc85304564140e2b16888f39bb1bbd96f62a9ec"
+    },
+    "sprint4_report.md": {
+      "bytes": 8513,
+      "sha256": "d1d60b6ed36f804e2a3e57399592f697959c6e588c2537f20ef559afefa4c05d"
+    }
+  },
+  "paired_episodes": 6400,
+  "queried_episodes": 2132,
+  "raw_rows": 32000,
+  "source_commit": "51312105a350894a51c723aa2955798ba58910aa",
+  "started_utc": "2026-11-25T09:39:25.362961+00:00"
+}

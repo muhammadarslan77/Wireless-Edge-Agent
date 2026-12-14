@@ -1,0 +1,47 @@
+# Predeclared exploratory screening pilot. Fixed before simulation.
+[pilot]
+required_source_commit = "51312105a350894a51c723aa2955798ba58910aa"
+base_config = "configs/default.toml"
+stage7_experiment_config = "configs/stage7_experiment.toml"
+sprint10_runner = "results/slot_aware_policy_sprint10/run_policy_ab.py"
+sprint11_candidate = "results/slot_aware_optimization_sprint11/optimized_slot_aware_agent.py"
+sprint11_correctness = "results/slot_aware_optimization_sprint11/correctness_results.json"
+profile_names = ["A", "B"]
+channels = ["poor", "good"]
+query_costs = ["low", "high"]
+observation_qualities = ["accurate", "noisy"]
+observation_ages = ["fresh", "outdated"]
+seeds = [101, 102, 103, 104, 105]
+tasks_per_seed_profile_channel = 1
+policy_names = ["information_aware_agent", "slot_aware_information_aware_agent", "cost_aware_no_query", "always_edge"]
+decision_margin = 0.0
+hard_horizon_s = 10.0
+deadline_s = 1.0
+output_size_bytes = 10000
+channel_pre_history_s = 0.5
+prediction_trajectories = 128
+channel_seed_purpose = 52003
+observation_seed_purpose = 53709
+objective_tie_tolerance = 1e-12
+
+[pilot.channel_mean_snr_db]
+poor = 5.0
+good = 15.0
+
+[pilot.observation_noise_std_dev_db]
+accurate = 1.0
+noisy = 6.0
+
+[pilot.observation_age_s]
+fresh = 0.0
+outdated = 0.5
+
+[pilot.profiles.A]
+profile_index = 5
+input_size_bytes = 65536
+required_cpu_cycles = 4000000000
+
+[pilot.profiles.B]
+profile_index = 4
+input_size_bytes = 65536
+required_cpu_cycles = 2000000000

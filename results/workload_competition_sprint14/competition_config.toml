@@ -1,0 +1,15 @@
+commit = "51312105a350894a51c723aa2955798ba58910aa"
+base = "configs/default.toml"
+input_kib = [16, 32, 64]
+billion_cycles = [1, 2, 4]
+deadline_s = [0.75, 1.5, 3.0]
+mean_snr_db = [0, 5, 15]
+seeds = [201, 202, 203, 204, 205]
+realizations = 10
+prehistory_s = 0.5
+channel_purpose = 23003
+observation_purpose = 37009
+tie_tolerance = 1e-12
+max_win_fraction = 0.85
+min_edge_share_range = 0.20
+selection = "Require positive strict wins for both actions, maximum pooled win fraction <= 0.85 and Edge win-share range across channels >= 0.20. Rank by descending minority win fraction, descending range, then ascending input KiB, cycles and deadline. Retain at most two."

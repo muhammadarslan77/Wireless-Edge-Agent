@@ -1,0 +1,164 @@
+{
+  "base_config_path": "configs/default.toml",
+  "base_config_sha256": "6088c0d835b8c29b4a1eeee761710697122ac8f05cdeb7734b0b552a513e66a2",
+  "channel_pairing": "same channel seed/innovation trace across poor and good means; same trace reused across deadlines and both policies",
+  "command": "python results/workload_feasibility_sprint2/run_pilot.py",
+  "effective_project_config": {
+    "computing": {
+      "cpu_power_w": 1.0,
+      "edge_cpu_frequency_hz": 10000000000.0,
+      "idle_power_w": 0.1,
+      "user_cpu_frequency_hz": 1000000000.0
+    },
+    "evaluation": {
+      "communication_normalization_bytes": 1024.0,
+      "communication_weight": 0.1,
+      "deadline_penalty": 10.0,
+      "energy_normalization_j": 1.0,
+      "energy_weight": 0.1,
+      "latency_weight": 1.0,
+      "random_seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tasks_per_seed": 100
+    },
+    "observation": {
+      "initial_observation_age_s": 0.0,
+      "observation_noise_std_dev_db": 2.0
+    },
+    "query": {
+      "max_queries_per_task": 3,
+      "propagation_delay_s": 0.005,
+      "request_size_bytes": 256,
+      "response_size_bytes": 512,
+      "server_processing_delay_s": 0.01
+    },
+    "task": {
+      "deadline_multiplier": 2.0,
+      "episode_timeout_s": 10.0,
+      "max_cycles_per_byte": 2000.0,
+      "max_input_bytes": 2000000,
+      "min_cycles_per_byte": 500.0,
+      "min_input_bytes": 250000,
+      "output_size_bytes": 10000
+    },
+    "wireless": {
+      "bandwidth_hz": 1000000.0,
+      "channel_slot_duration_s": 0.01,
+      "channel_std_dev_db": 8.0,
+      "noise_figure_db": 7.0,
+      "noise_spectral_density_w_per_hz": 3.981071705534986e-21,
+      "path_loss": {
+        "path_loss_exponent": 3.5,
+        "reference_distance_m": 1.0,
+        "reference_loss_db": 40.0
+      },
+      "phy_efficiency": 0.8,
+      "temporal_correlation": 0.9,
+      "transmit_power_w": 0.2
+    }
+  },
+  "elapsed_seconds": 6.3209981000982225,
+  "exit_status": 0,
+  "finish_time_utc": "2026-11-25T08:57:00.567732+00:00",
+  "fixed_objective": {
+    "communication_normalization_bytes": 1024.0,
+    "communication_weight": 0.1,
+    "deadline_penalty": 10.0,
+    "energy_normalization_j": 1.0,
+    "energy_weight": 0.1,
+    "latency_weight": 1.0
+  },
+  "git_status_short_before_finish": "?? results/objective_sensitivity_sprint1/\n?? results/workload_feasibility_sprint2/",
+  "known_constraints": [
+    "Synthetic fixed input/cycle profiles are not calibrated real applications.",
+    "Always Local and Always Edge realized outcomes are oracle-style counterfactuals, not information available to a policy before acting.",
+    "No Information-Aware policy or query was run."
+  ],
+  "package_versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pytest": "9.1.1"
+  },
+  "pilot_channel_mean_snr_db": {
+    "good": 15.0,
+    "poor": 5.0
+  },
+  "pilot_config_path": "results/workload_feasibility_sprint2/pilot_config.toml",
+  "pilot_config_sha256": "32e5159291b76a41036fd46db3fd3e0bd689dd96262a03d5f1a7c12c674986f9",
+  "pilot_deadlines_s": [
+    1.0,
+    3.0
+  ],
+  "pilot_workload_profiles": [
+    {
+      "input_size_bytes": 16384,
+      "output_size_bytes": 10000,
+      "required_cpu_cycles": 500000000
+    },
+    {
+      "input_size_bytes": 16384,
+      "output_size_bytes": 10000,
+      "required_cpu_cycles": 2000000000
+    },
+    {
+      "input_size_bytes": 16384,
+      "output_size_bytes": 10000,
+      "required_cpu_cycles": 4000000000
+    },
+    {
+      "input_size_bytes": 65536,
+      "output_size_bytes": 10000,
+      "required_cpu_cycles": 500000000
+    },
+    {
+      "input_size_bytes": 65536,
+      "output_size_bytes": 10000,
+      "required_cpu_cycles": 2000000000
+    },
+    {
+      "input_size_bytes": 65536,
+      "output_size_bytes": 10000,
+      "required_cpu_cycles": 4000000000
+    },
+    {
+      "input_size_bytes": 262144,
+      "output_size_bytes": 10000,
+      "required_cpu_cycles": 500000000
+    },
+    {
+      "input_size_bytes": 262144,
+      "output_size_bytes": 10000,
+      "required_cpu_cycles": 2000000000
+    },
+    {
+      "input_size_bytes": 262144,
+      "output_size_bytes": 10000,
+      "required_cpu_cycles": 4000000000
+    }
+  ],
+  "policy_executions_actual": 14400,
+  "policy_executions_expected": 14400,
+  "python_version": "3.13.14",
+  "raw_paired_results_bytes": 34981305,
+  "raw_paired_results_path": "results/workload_feasibility_sprint2/raw_paired_results.csv",
+  "raw_paired_results_sha256": "7d61ba5b56c9fba49cf45afa78ccbf7ea12b274c1cd2ea447d186a5377749704",
+  "scenario_records_actual": 7200,
+  "scenario_records_expected": 7200,
+  "seed_derivation": "uint32(SeedSequence([seed, profile_index, task_index, purpose]))",
+  "seed_purposes": {
+    "channel": 23003,
+    "observation": 37009
+  },
+  "source_commit": "51312105a350894a51c723aa2955798ba58910aa",
+  "start_time_utc": "2026-11-25T08:56:54.246733+00:00",
+  "summary_path": "results/workload_feasibility_sprint2/workload_feasibility_summary.csv",
+  "summary_sha256": "5ceb28f2c2d3979f0acf09a2311db5a289229078a47a6311bc09b32da0104e2a",
+  "task_pairing": "fixed workload profile/task reused across channels, deadlines, and policies",
+  "verifier_failures": 0,
+  "verifier_passes": 14400
+}

@@ -1,0 +1,5 @@
+profile,channel,matched_scenarios,realized_oracle_local_lower_n,realized_oracle_edge_lower_n,realized_oracle_ties_n,information_aware_matches_realized_oracle_n,cost_aware_no_query_matches_realized_oracle_n,note
+A,good,1600,0,1600,0,1596,1586,Hindsight comparison only; realized counterfactual is unavailable before action.
+A,poor,1600,176,1424,0,1227,1266,Hindsight comparison only; realized counterfactual is unavailable before action.
+B,good,1600,0,1600,0,1592,1586,Hindsight comparison only; realized counterfactual is unavailable before action.
+B,poor,1600,16,1584,0,1245,1378,Hindsight comparison only; realized counterfactual is unavailable before action.

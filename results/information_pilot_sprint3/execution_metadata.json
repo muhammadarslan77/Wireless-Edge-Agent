@@ -1,0 +1,232 @@
+{
+  "actual_policy_executions": 32000,
+  "actual_scenario_condition_cells": 6400,
+  "channel_mean_snr_db": {
+    "good": 15.0,
+    "poor": 5.0
+  },
+  "channel_seed_purpose": 23003,
+  "command": "python results/information_pilot_sprint3/run_information_pilot.py",
+  "config_paths": {
+    "base": "configs/default.toml",
+    "pilot": "results/information_pilot_sprint3/pilot_config.toml",
+    "stage7_experiment": "configs/stage7_experiment.toml"
+  },
+  "config_sha256": {
+    "base": "6088c0d835b8c29b4a1eeee761710697122ac8f05cdeb7734b0b552a513e66a2",
+    "pilot": "9e7327af39689a53b4f1cad5d1fb16e25b829d7efeae0bd5fc198c7cb475a2e5",
+    "stage7_experiment": "304b6c9d7617b67124536b6de6ea6a6b7f3313fa7d072a61c3b3e116c0a065d7"
+  },
+  "deadline_s": 1.0,
+  "decision_margin": 0.0,
+  "effective_base_config": {
+    "computing": {
+      "cpu_power_w": 1.0,
+      "edge_cpu_frequency_hz": 10000000000.0,
+      "idle_power_w": 0.1,
+      "user_cpu_frequency_hz": 1000000000.0
+    },
+    "evaluation": {
+      "communication_normalization_bytes": 1024.0,
+      "communication_weight": 0.1,
+      "deadline_penalty": 10.0,
+      "energy_normalization_j": 1.0,
+      "energy_weight": 0.1,
+      "latency_weight": 1.0,
+      "random_seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tasks_per_seed": 100
+    },
+    "observation": {
+      "initial_observation_age_s": 0.0,
+      "observation_noise_std_dev_db": 2.0
+    },
+    "query": {
+      "max_queries_per_task": 3,
+      "propagation_delay_s": 0.005,
+      "request_size_bytes": 256,
+      "response_size_bytes": 512,
+      "server_processing_delay_s": 0.01
+    },
+    "task": {
+      "deadline_multiplier": 2.0,
+      "episode_timeout_s": 10.0,
+      "max_cycles_per_byte": 2000.0,
+      "max_input_bytes": 2000000,
+      "min_cycles_per_byte": 500.0,
+      "min_input_bytes": 250000,
+      "output_size_bytes": 10000
+    },
+    "wireless": {
+      "bandwidth_hz": 1000000.0,
+      "channel_slot_duration_s": 0.01,
+      "channel_std_dev_db": 8.0,
+      "noise_figure_db": 7.0,
+      "noise_spectral_density_w_per_hz": 3.981071705534986e-21,
+      "path_loss": {
+        "path_loss_exponent": 3.5,
+        "reference_distance_m": 1.0,
+        "reference_loss_db": 40.0
+      },
+      "phy_efficiency": 0.8,
+      "temporal_correlation": 0.9,
+      "transmit_power_w": 0.2
+    }
+  },
+  "elapsed_seconds": 486.1456823996268,
+  "exit_status": 0,
+  "expected_policy_executions": 32000,
+  "expected_scenario_condition_cells": 6400,
+  "files": {
+    "environmental_opportunity.csv": {
+      "bytes": 667,
+      "path": "results/information_pilot_sprint3/environmental_opportunity.csv",
+      "sha256": "c4913d17b90abfa280fe1d53f995caf9c34781cbd631b40fc1adac9cd44e021f"
+    },
+    "paired_comparison.csv": {
+      "bytes": 2196,
+      "path": "results/information_pilot_sprint3/paired_comparison.csv",
+      "sha256": "464a46e802e8b41792125a19e40476702091081fcd7c1e722b38e3cc1e8be0a4"
+    },
+    "policy_summary.csv": {
+      "bytes": 2963,
+      "path": "results/information_pilot_sprint3/policy_summary.csv",
+      "sha256": "b90b67c429b6605579777e968ed7d6409506fb3ddc203f6e85d0bcfdd4294479"
+    },
+    "query_behavior.csv": {
+      "bytes": 18090,
+      "path": "results/information_pilot_sprint3/query_behavior.csv",
+      "sha256": "229148e0b754a5199489844c024c3a06fb2710f6e5f68b4d2f34242879241a33"
+    },
+    "raw_policy_results.csv": {
+      "bytes": 111300433,
+      "path": "results/information_pilot_sprint3/raw_policy_results.csv",
+      "sha256": "d6e1011df78fbda352f56c01b856087a959f569a99d143fc5946dd94f36ee766"
+    },
+    "sprint3_report.md": {
+      "bytes": 7571,
+      "path": "results/information_pilot_sprint3/sprint3_report.md",
+      "sha256": "7ada2b9389e0cc2f1c8a62c0e8d2548ee23c71ee4ad8a1a2f0fcd2597c608e30"
+    }
+  },
+  "finish_time_utc": "2026-11-25T09:23:00.133049+00:00",
+  "fixed_objective": {
+    "communication_normalization_bytes": 1024.0,
+    "communication_weight": 0.1,
+    "deadline_penalty": 10.0,
+    "energy_normalization_j": 1.0,
+    "energy_weight": 0.1,
+    "latency_weight": 1.0,
+    "random_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "tasks_per_seed": 100
+  },
+  "hard_horizon_s": 10.0,
+  "limitations": [
+    "Sprint 2 did not persist channel arrays; deterministic traces were reconstructed from its saved seeds and unchanged generator/configuration.",
+    "Profiles are fixed synthetic workloads, not calibrated applications.",
+    "Hindsight local/edge oracle comparisons are not available to a deployed policy.",
+    "Policy-internal quadrature-node outcomes and counterfactual query posteriors are not exposed by existing decision records; only supported decision fields and actual returned observations are saved."
+  ],
+  "observation_seed_purpose": 37009,
+  "observation_settings": [
+    {
+      "age": "fresh",
+      "age_s": 0.0,
+      "noise_std_dev_db": 1.0,
+      "quality": "accurate"
+    },
+    {
+      "age": "outdated",
+      "age_s": 0.5,
+      "noise_std_dev_db": 1.0,
+      "quality": "accurate"
+    },
+    {
+      "age": "fresh",
+      "age_s": 0.0,
+      "noise_std_dev_db": 6.0,
+      "quality": "noisy"
+    },
+    {
+      "age": "outdated",
+      "age_s": 0.5,
+      "noise_std_dev_db": 6.0,
+      "quality": "noisy"
+    }
+  ],
+  "package_versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pytest": "9.1.1"
+  },
+  "python_version": "3.13.14",
+  "query_cost_levels": {
+    "high": {
+      "request_size_bytes": 1024,
+      "response_size_bytes": 2048,
+      "server_processing_delay_s": 0.04
+    },
+    "low": {
+      "request_size_bytes": 256,
+      "response_size_bytes": 512,
+      "server_processing_delay_s": 0.01
+    }
+  },
+  "seed_derivation": "uint32(SeedSequence([seed, Sprint2 profile index, task index, purpose]))",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "source_commit": "51312105a350894a51c723aa2955798ba58910aa",
+  "sprint2_exact_reuse": {
+    "matched_seed_manifest_rows": 800,
+    "method": "Reconstructed traces with Sprint 2 saved seeds using the same deterministic generator and unchanged wireless configuration.",
+    "raw_sha256": "7d61ba5b56c9fba49cf45afa78ccbf7ea12b274c1cd2ea447d186a5377749704",
+    "source_commit": "51312105a350894a51c723aa2955798ba58910aa",
+    "trace_arrays_saved_in_sprint2": false
+  },
+  "start_time_utc": "2026-11-25T09:14:53.987367+00:00",
+  "t_interval": {
+    "critical_value": 2.2621571627409915,
+    "df": 9,
+    "level": 0.95,
+    "two_sided": true,
+    "unit": "seed-level paired mean difference"
+  },
+  "tasks_per_seed_profile_channel": 20,
+  "verifier_failures": 0,
+  "verifier_passes": 32000,
+  "workloads": [
+    {
+      "input_size_bytes": 65536,
+      "name": "A",
+      "required_cpu_cycles": 4000000000,
+      "sprint2_profile_index": 5
+    },
+    {
+      "input_size_bytes": 65536,
+      "name": "B",
+      "required_cpu_cycles": 2000000000,
+      "sprint2_profile_index": 4
+    }
+  ]
+}

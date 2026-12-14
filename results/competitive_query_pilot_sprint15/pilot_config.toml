@@ -1,0 +1,20 @@
+commit = "51312105a350894a51c723aa2955798ba58910aa"
+seeds = [301,302,303,304,305]
+means_db = [0,5,15]
+cycles = { A=4000000000, B=2000000000 }
+input_bytes = 65536
+output_bytes = 10000
+deadline_s = 0.75
+horizon_s = 10
+prehistory_s = 0.5
+costs = ["low","high"]
+qualities = ["accurate","noisy"]
+ages = ["fresh","outdated"]
+margin = 0.0
+trajectories = 128
+workers = 6
+tie_tolerance = 1e-12
+base_config = "configs/default.toml"
+factor_config = "configs/stage7_experiment.toml"
+baseline_names = ["Always Local","Always Edge","Frozen-SNR Query","Slot-Aware No-Query","Slot-Aware Query"]
+seed_recipe = "SeedSequence([15, seed, profile_index, cost_index, quality_index, age_index, purpose]); zero-based TOML order; purpose 1 channel, 2 observation. Shared innovations across channel means. All policies in a cell share channel and observation seeds."

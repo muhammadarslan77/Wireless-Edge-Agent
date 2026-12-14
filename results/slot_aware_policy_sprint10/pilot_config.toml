@@ -1,0 +1,55 @@
+# Predeclared controlled policy A/B pilot, fixed before outcome review.
+[pilot]
+source_commit = "51312105a350894a51c723aa2955798ba58910aa"
+base_config = "configs/default.toml"
+stage7_experiment_config = "configs/stage7_experiment.toml"
+seeds = [101, 102, 103, 104, 105]
+tasks_per_seed_profile_channel = 10
+profile_names = ["A", "B"]
+channels = ["poor", "good"]
+query_costs = ["low", "high"]
+observation_qualities = ["accurate", "noisy"]
+observation_ages = ["fresh", "outdated"]
+policy_names = ["information_aware_agent", "slot_aware_information_aware_agent", "cost_aware_no_query", "always_edge"]
+decision_margin = 0.0
+hard_horizon_s = 10.0
+output_size_bytes = 10000
+deadline_s = 1.0
+channel_pre_history_s = 0.5
+prediction_trajectories = 128
+prediction_master_seed = 20261125
+channel_seed_purpose = 52003
+observation_seed_purpose = 53709
+task_tie_tolerance_objective_units = 1e-12
+
+[pilot.channel_mean_snr_db]
+poor = 5.0
+good = 15.0
+
+[pilot.observation_noise_std_dev_db]
+accurate = 1.0
+noisy = 6.0
+
+[pilot.observation_age_s]
+fresh = 0.0
+outdated = 0.5
+
+[pilot.query_cost.low]
+request_size_bytes = 256
+response_size_bytes = 512
+server_processing_delay_s = 0.01
+
+[pilot.query_cost.high]
+request_size_bytes = 1024
+response_size_bytes = 2048
+server_processing_delay_s = 0.04
+
+[pilot.profiles.A]
+profile_index = 5
+input_size_bytes = 65536
+required_cpu_cycles = 4000000000
+
+[pilot.profiles.B]
+profile_index = 4
+input_size_bytes = 65536
+required_cpu_cycles = 2000000000

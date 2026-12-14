@@ -1,0 +1,269 @@
+{
+  "phase": "sprint11_profile_optimization_benchmark",
+  "source_commit": "51312105a350894a51c723aa2955798ba58910aa",
+  "python_version": "3.13.14",
+  "numpy_version": "2.4.6",
+  "commands": {
+    "benchmark": "python results/slot_aware_optimization_sprint11/profile_and_benchmark.py",
+    "correctness": "python results/slot_aware_optimization_sprint11/correctness_checks.py",
+    "report": "python results/slot_aware_optimization_sprint11/profile_and_benchmark.py --report-only"
+  },
+  "pilot_config_sha256": "a7d416c1b341a702cafaf576e3d1d4356089dceab3d4bdb79e8d2d233bd0be52",
+  "base_config_sha256": "6088c0d835b8c29b4a1eeee761710697122ac8f05cdeb7734b0b552a513e66a2",
+  "stage7_config_sha256": "304b6c9d7617b67124536b6de6ea6a6b7f3313fa7d072a61c3b3e116c0a065d7",
+  "reference_candidate_sha256": "1c7d5945843317ad27df3947c64ef7e5eb34838ddb1730e2edac10ae62dc6f3f",
+  "optimized_candidate_sha256": "abb8736695f496337879ae8e71cae99c280a99d21003863a3eb342b423f1f9d3",
+  "reference_smoke_sha256": "ad7d67a0e47fff70a045ff3d945df18577dfbba71ff84fe26afd7d4156867755",
+  "prediction_trajectories_per_belief": 128,
+  "reference_profile_cases": [
+    "pilot_accurate_fresh",
+    "positive_query_fixture"
+  ],
+  "reference_profile_rows": 22,
+  "optimized_correctness": {
+    "passed": true,
+    "numeric_tolerance": 1e-09,
+    "trajectory_count_per_state": 128,
+    "trajectory_seed_paths_bitwise_identical_to_reference": true,
+    "state_comparison_cases": [
+      {
+        "scenario_id": "sprint11-check-poor-fresh-profile-A",
+        "decision_time_s": 0.0,
+        "trajectories": 128,
+        "seeded_AR_paths_bitwise_identical": true,
+        "mismatch_count_by_field": {
+          "completed": 0,
+          "deadline_success": 0,
+          "latency_s": 0,
+          "device_energy_j": 0,
+          "communication_bytes": 0,
+          "task_communication_bytes": 0,
+          "objective": 0,
+          "objective_deadline_penalty": 0,
+          "objective_latency": 0,
+          "objective_energy": 0,
+          "objective_communication": 0
+        },
+        "maximum_absolute_difference_by_field": {
+          "latency_s": 0.0,
+          "device_energy_j": 0.0,
+          "communication_bytes": 0.0,
+          "task_communication_bytes": 0.0,
+          "objective": 3.552713678800501e-15,
+          "objective_deadline_penalty": 0.0,
+          "objective_latency": 0.0,
+          "objective_energy": 0.0,
+          "objective_communication": 0.0
+        },
+        "reference_predictive_state_count": 1,
+        "optimized_predictive_state_count": 1,
+        "reference_predictive_trajectory_count": 128,
+        "optimized_predictive_trajectory_count": 128
+      },
+      {
+        "scenario_id": "sprint11-check-post-query-energy-accounting",
+        "decision_time_s": 0.037,
+        "trajectories": 128,
+        "seeded_AR_paths_bitwise_identical": true,
+        "mismatch_count_by_field": {
+          "completed": 0,
+          "deadline_success": 0,
+          "latency_s": 0,
+          "device_energy_j": 0,
+          "communication_bytes": 0,
+          "task_communication_bytes": 0,
+          "objective": 0,
+          "objective_deadline_penalty": 0,
+          "objective_latency": 0,
+          "objective_energy": 0,
+          "objective_communication": 0
+        },
+        "maximum_absolute_difference_by_field": {
+          "latency_s": 0.0,
+          "device_energy_j": 2.7755575615628914e-17,
+          "communication_bytes": 0.0,
+          "task_communication_bytes": 0.0,
+          "objective": 3.552713678800501e-15,
+          "objective_deadline_penalty": 0.0,
+          "objective_latency": 0.0,
+          "objective_energy": 3.469446951953614e-18,
+          "objective_communication": 0.0
+        },
+        "reference_predictive_state_count": 1,
+        "optimized_predictive_state_count": 1,
+        "reference_predictive_trajectory_count": 128,
+        "optimized_predictive_trajectory_count": 128
+      },
+      {
+        "scenario_id": "sprint11-check-hard-timeout-partial-uplink",
+        "decision_time_s": 0.0,
+        "trajectories": 128,
+        "seeded_AR_paths_bitwise_identical": true,
+        "mismatch_count_by_field": {
+          "completed": 0,
+          "deadline_success": 0,
+          "latency_s": 0,
+          "device_energy_j": 0,
+          "communication_bytes": 0,
+          "task_communication_bytes": 0,
+          "objective": 0,
+          "objective_deadline_penalty": 0,
+          "objective_latency": 0,
+          "objective_energy": 0,
+          "objective_communication": 0
+        },
+        "maximum_absolute_difference_by_field": {
+          "latency_s": 0.0,
+          "device_energy_j": 0.0,
+          "communication_bytes": 0.0,
+          "task_communication_bytes": 0.0,
+          "objective": 0.0,
+          "objective_deadline_penalty": 0.0,
+          "objective_latency": 0.0,
+          "objective_energy": 0.0,
+          "objective_communication": 0.0
+        },
+        "reference_predictive_state_count": 1,
+        "optimized_predictive_state_count": 1,
+        "reference_predictive_trajectory_count": 128,
+        "optimized_predictive_trajectory_count": 128
+      },
+      {
+        "scenario_id": "sprint11-check-hard-timeout-partial-downlink",
+        "decision_time_s": 0.0,
+        "trajectories": 128,
+        "seeded_AR_paths_bitwise_identical": true,
+        "mismatch_count_by_field": {
+          "completed": 0,
+          "deadline_success": 0,
+          "latency_s": 0,
+          "device_energy_j": 0,
+          "communication_bytes": 0,
+          "task_communication_bytes": 0,
+          "objective": 0,
+          "objective_deadline_penalty": 0,
+          "objective_latency": 0,
+          "objective_energy": 0,
+          "objective_communication": 0
+        },
+        "maximum_absolute_difference_by_field": {
+          "latency_s": 0.0,
+          "device_energy_j": 0.0,
+          "communication_bytes": 0.0,
+          "task_communication_bytes": 0.0,
+          "objective": 1.7763568394002505e-15,
+          "objective_deadline_penalty": 0.0,
+          "objective_latency": 0.0,
+          "objective_energy": 0.0,
+          "objective_communication": 0.0
+        },
+        "reference_predictive_state_count": 1,
+        "optimized_predictive_state_count": 1,
+        "reference_predictive_trajectory_count": 128,
+        "optimized_predictive_trajectory_count": 128
+      }
+    ],
+    "transmission_comparison": {
+      "fixtures": [
+        {
+          "fixture": "exact_boundary_complete",
+          "bytes_equal": true,
+          "timeout_equal": true,
+          "completion_time_abs_difference_s": 0.0,
+          "scalar_delivered_bytes": 1000,
+          "batch_delivered_bytes": 1000,
+          "scalar_timed_out": false,
+          "batch_timed_out": false
+        },
+        {
+          "fixture": "partial_uplink_at_horizon",
+          "bytes_equal": true,
+          "timeout_equal": true,
+          "completion_time_abs_difference_s": 0.0,
+          "scalar_delivered_bytes": 86485,
+          "batch_delivered_bytes": 86485,
+          "scalar_timed_out": true,
+          "batch_timed_out": true
+        },
+        {
+          "fixture": "partial_downlink_at_horizon",
+          "bytes_equal": true,
+          "timeout_equal": true,
+          "completion_time_abs_difference_s": 0.0,
+          "scalar_delivered_bytes": 1729,
+          "batch_delivered_bytes": 1729,
+          "scalar_timed_out": true,
+          "batch_timed_out": true
+        },
+        {
+          "fixture": "zero_byte",
+          "bytes_equal": true,
+          "timeout_equal": true,
+          "completion_time_abs_difference_s": 0.0,
+          "scalar_delivered_bytes": 0,
+          "batch_delivered_bytes": 0,
+          "scalar_timed_out": false,
+          "batch_timed_out": false
+        },
+        {
+          "fixture": "very_low_snr_timeout",
+          "bytes_equal": true,
+          "timeout_equal": true,
+          "completion_time_abs_difference_s": 0.0,
+          "scalar_delivered_bytes": 0,
+          "batch_delivered_bytes": 0,
+          "scalar_timed_out": true,
+          "batch_timed_out": true
+        }
+      ],
+      "maximum_completion_time_difference_s": 0.0,
+      "whole_byte_delivery_exact": true,
+      "partial_uplink_and_downlink_checked": true
+    },
+    "inherited_query_noquery_execution_integration": {
+      "belief_construction_same": true,
+      "quadrature_same": true,
+      "query_plan_same": true,
+      "query_expectation_same": true,
+      "query_expectation_wrapper_only_times_parent": true,
+      "decision_sequence_uses_optimized_action_cost": true
+    },
+    "sprint10_pre_action_idle_energy_correction_preserved": true,
+    "future_channel_trace_passed_to_candidate": false,
+    "prediction_random_stream_separate_from_environment": true
+  },
+  "benchmark_cases": 3,
+  "verifier_passes": 3,
+  "verifier_failures": 0,
+  "elapsed_seconds_including_reference_profiling": 374.9410674995743,
+  "outputs": {
+    "optimized_slot_aware_agent.py": {
+      "sha256": "abb8736695f496337879ae8e71cae99c280a99d21003863a3eb342b423f1f9d3",
+      "bytes": 14551
+    },
+    "profile_and_benchmark.py": {
+      "sha256": "7f74b7884a431f6746e58d5a275a4db7de1d32771d9215adbc63f78f52404024",
+      "bytes": 23127
+    },
+    "correctness_checks.py": {
+      "sha256": "4721cc23ea7a0747b6411604e610d36d781c904021384d328e7d6415caae5bbd",
+      "bytes": 12345
+    },
+    "benchmark_results.csv": {
+      "sha256": "b1b9b50330245960903fdef7d89da1927213d1160751b37c4c3a5d5adc60a29f",
+      "bytes": 2032
+    },
+    "profile_costs.csv": {
+      "sha256": "b0afadb4089b9e17de7161e778361e76100142445f9b36ef18f82d9ea79488d7",
+      "bytes": 4356
+    },
+    "correctness_results.json": {
+      "sha256": "a1f450e2d0da1886aba0304a1a2fc59aa747aab2dccf900b9c30905e06d415c6",
+      "bytes": 7283
+    },
+    "sprint11_report.md": {
+      "sha256": "b253381d34e5c788d09bd53fbb251d61ad6ba0a4f25c222312c529046eb968c8",
+      "bytes": 4950
+    }
+  }
+}

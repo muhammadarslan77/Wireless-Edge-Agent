@@ -1,0 +1,7 @@
+profile,mean_db,n_scenarios,mean_local_objective,mean_edge_objective,local_deadline_success,edge_deadline_success,action
+A,0,50,14.4,16.80073308281688732,0,0.16,local
+A,5,50,14.4,13.38796340675409873,0,0.48,edge
+A,15,50,14.4,8.575054697813541242,0,0.94,edge
+B,0,50,12.2,14.871202781618722768,0,0.34,local
+B,5,50,12.2,9.58625027655147929,0,0.84,edge
+B,15,50,12.2,7.75721181117472267,0,1,edge

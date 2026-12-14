@@ -1,0 +1,212 @@
+{
+  "passed": true,
+  "numeric_tolerance": 1e-09,
+  "trajectory_count_per_state": 128,
+  "trajectory_seed_paths_bitwise_identical_to_reference": true,
+  "state_comparison_cases": [
+    {
+      "scenario_id": "sprint11-check-poor-fresh-profile-A",
+      "decision_time_s": 0.0,
+      "trajectories": 128,
+      "seeded_AR_paths_bitwise_identical": true,
+      "mismatch_count_by_field": {
+        "completed": 0,
+        "deadline_success": 0,
+        "latency_s": 0,
+        "device_energy_j": 0,
+        "communication_bytes": 0,
+        "task_communication_bytes": 0,
+        "objective": 0,
+        "objective_deadline_penalty": 0,
+        "objective_latency": 0,
+        "objective_energy": 0,
+        "objective_communication": 0
+      },
+      "maximum_absolute_difference_by_field": {
+        "latency_s": 0.0,
+        "device_energy_j": 0.0,
+        "communication_bytes": 0.0,
+        "task_communication_bytes": 0.0,
+        "objective": 3.552713678800501e-15,
+        "objective_deadline_penalty": 0.0,
+        "objective_latency": 0.0,
+        "objective_energy": 0.0,
+        "objective_communication": 0.0
+      },
+      "reference_predictive_state_count": 1,
+      "optimized_predictive_state_count": 1,
+      "reference_predictive_trajectory_count": 128,
+      "optimized_predictive_trajectory_count": 128
+    },
+    {
+      "scenario_id": "sprint11-check-post-query-energy-accounting",
+      "decision_time_s": 0.037,
+      "trajectories": 128,
+      "seeded_AR_paths_bitwise_identical": true,
+      "mismatch_count_by_field": {
+        "completed": 0,
+        "deadline_success": 0,
+        "latency_s": 0,
+        "device_energy_j": 0,
+        "communication_bytes": 0,
+        "task_communication_bytes": 0,
+        "objective": 0,
+        "objective_deadline_penalty": 0,
+        "objective_latency": 0,
+        "objective_energy": 0,
+        "objective_communication": 0
+      },
+      "maximum_absolute_difference_by_field": {
+        "latency_s": 0.0,
+        "device_energy_j": 2.7755575615628914e-17,
+        "communication_bytes": 0.0,
+        "task_communication_bytes": 0.0,
+        "objective": 3.552713678800501e-15,
+        "objective_deadline_penalty": 0.0,
+        "objective_latency": 0.0,
+        "objective_energy": 3.469446951953614e-18,
+        "objective_communication": 0.0
+      },
+      "reference_predictive_state_count": 1,
+      "optimized_predictive_state_count": 1,
+      "reference_predictive_trajectory_count": 128,
+      "optimized_predictive_trajectory_count": 128
+    },
+    {
+      "scenario_id": "sprint11-check-hard-timeout-partial-uplink",
+      "decision_time_s": 0.0,
+      "trajectories": 128,
+      "seeded_AR_paths_bitwise_identical": true,
+      "mismatch_count_by_field": {
+        "completed": 0,
+        "deadline_success": 0,
+        "latency_s": 0,
+        "device_energy_j": 0,
+        "communication_bytes": 0,
+        "task_communication_bytes": 0,
+        "objective": 0,
+        "objective_deadline_penalty": 0,
+        "objective_latency": 0,
+        "objective_energy": 0,
+        "objective_communication": 0
+      },
+      "maximum_absolute_difference_by_field": {
+        "latency_s": 0.0,
+        "device_energy_j": 0.0,
+        "communication_bytes": 0.0,
+        "task_communication_bytes": 0.0,
+        "objective": 0.0,
+        "objective_deadline_penalty": 0.0,
+        "objective_latency": 0.0,
+        "objective_energy": 0.0,
+        "objective_communication": 0.0
+      },
+      "reference_predictive_state_count": 1,
+      "optimized_predictive_state_count": 1,
+      "reference_predictive_trajectory_count": 128,
+      "optimized_predictive_trajectory_count": 128
+    },
+    {
+      "scenario_id": "sprint11-check-hard-timeout-partial-downlink",
+      "decision_time_s": 0.0,
+      "trajectories": 128,
+      "seeded_AR_paths_bitwise_identical": true,
+      "mismatch_count_by_field": {
+        "completed": 0,
+        "deadline_success": 0,
+        "latency_s": 0,
+        "device_energy_j": 0,
+        "communication_bytes": 0,
+        "task_communication_bytes": 0,
+        "objective": 0,
+        "objective_deadline_penalty": 0,
+        "objective_latency": 0,
+        "objective_energy": 0,
+        "objective_communication": 0
+      },
+      "maximum_absolute_difference_by_field": {
+        "latency_s": 0.0,
+        "device_energy_j": 0.0,
+        "communication_bytes": 0.0,
+        "task_communication_bytes": 0.0,
+        "objective": 1.7763568394002505e-15,
+        "objective_deadline_penalty": 0.0,
+        "objective_latency": 0.0,
+        "objective_energy": 0.0,
+        "objective_communication": 0.0
+      },
+      "reference_predictive_state_count": 1,
+      "optimized_predictive_state_count": 1,
+      "reference_predictive_trajectory_count": 128,
+      "optimized_predictive_trajectory_count": 128
+    }
+  ],
+  "transmission_comparison": {
+    "fixtures": [
+      {
+        "fixture": "exact_boundary_complete",
+        "bytes_equal": true,
+        "timeout_equal": true,
+        "completion_time_abs_difference_s": 0.0,
+        "scalar_delivered_bytes": 1000,
+        "batch_delivered_bytes": 1000,
+        "scalar_timed_out": false,
+        "batch_timed_out": false
+      },
+      {
+        "fixture": "partial_uplink_at_horizon",
+        "bytes_equal": true,
+        "timeout_equal": true,
+        "completion_time_abs_difference_s": 0.0,
+        "scalar_delivered_bytes": 86485,
+        "batch_delivered_bytes": 86485,
+        "scalar_timed_out": true,
+        "batch_timed_out": true
+      },
+      {
+        "fixture": "partial_downlink_at_horizon",
+        "bytes_equal": true,
+        "timeout_equal": true,
+        "completion_time_abs_difference_s": 0.0,
+        "scalar_delivered_bytes": 1729,
+        "batch_delivered_bytes": 1729,
+        "scalar_timed_out": true,
+        "batch_timed_out": true
+      },
+      {
+        "fixture": "zero_byte",
+        "bytes_equal": true,
+        "timeout_equal": true,
+        "completion_time_abs_difference_s": 0.0,
+        "scalar_delivered_bytes": 0,
+        "batch_delivered_bytes": 0,
+        "scalar_timed_out": false,
+        "batch_timed_out": false
+      },
+      {
+        "fixture": "very_low_snr_timeout",
+        "bytes_equal": true,
+        "timeout_equal": true,
+        "completion_time_abs_difference_s": 0.0,
+        "scalar_delivered_bytes": 0,
+        "batch_delivered_bytes": 0,
+        "scalar_timed_out": true,
+        "batch_timed_out": true
+      }
+    ],
+    "maximum_completion_time_difference_s": 0.0,
+    "whole_byte_delivery_exact": true,
+    "partial_uplink_and_downlink_checked": true
+  },
+  "inherited_query_noquery_execution_integration": {
+    "belief_construction_same": true,
+    "quadrature_same": true,
+    "query_plan_same": true,
+    "query_expectation_same": true,
+    "query_expectation_wrapper_only_times_parent": true,
+    "decision_sequence_uses_optimized_action_cost": true
+  },
+  "sprint10_pre_action_idle_energy_correction_preserved": true,
+  "future_channel_trace_passed_to_candidate": false,
+  "prediction_random_stream_separate_from_environment": true
+}

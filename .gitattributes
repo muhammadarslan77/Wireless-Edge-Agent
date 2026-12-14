@@ -1,0 +1,2 @@
+# Preserve original bytes for the SHA-256 checks in the research scripts.
+results/*_sprint*/* -text whitespace=cr-at-eol

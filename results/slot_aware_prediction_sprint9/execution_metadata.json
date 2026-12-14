@@ -1,0 +1,85 @@
+{
+  "phase": "sprint9_slot_aware_prediction_evaluation",
+  "source_commit": "51312105a350894a51c723aa2955798ba58910aa",
+  "working_tree_status_note": "Pre-existing untracked Sprint 1-8 result directories were present; tracked source files were unchanged.",
+  "commands": [
+    {
+      "command": "python results/slot_aware_prediction_sprint9/slot_aware_predictor.py",
+      "exit_status": 0,
+      "elapsed_seconds": 126.76151450024918
+    },
+    {
+      "command": "python results/slot_aware_prediction_sprint9/evaluate_predictor.py",
+      "exit_status": 0,
+      "elapsed_seconds": 0.22964859986677766
+    }
+  ],
+  "start_time_utc": "2026-11-25T10:49:46.036440+00:00",
+  "finish_time_utc": "2026-11-25T10:49:46.266100+00:00",
+  "evaluation_elapsed_seconds": 0.22964859986677766,
+  "python_version": "3.13.14",
+  "numpy_version": "2.4.6",
+  "input_hashes": {
+    "sprint8_edge_prediction_comparison.csv": "0947e7a26c43ac26e9f414d06d079fd3c4524bd7e08620f5010eb5d5876dadec",
+    "sprint3_raw_policy_results.csv": "d6e1011df78fbda352f56c01b856087a959f569a99d143fc5946dd94f36ee766",
+    "sprint3_pilot_config.toml": "9e7327af39689a53b4f1cad5d1fb16e25b829d7efeae0bd5fc198c7cb475a2e5",
+    "stage7_experiment.toml": "304b6c9d7617b67124536b6de6ea6a6b7f3313fa7d072a61c3b3e116c0a065d7",
+    "default.toml": "6088c0d835b8c29b4a1eeee761710697122ac8f05cdeb7734b0b552a513e66a2",
+    "generation_metadata": "54475e195f7d84be22c715c81b7d21f23eb38377b6891d78e3672b64cd5f429c"
+  },
+  "predictive_trajectories_per_episode": 128,
+  "episode_count": 2132,
+  "total_predictive_trajectories": 272896,
+  "seed_clusters_for_paired_loss": 10,
+  "paired_statistics": [
+    {
+      "metric": "brier_score_candidate_minus_frozen_snr",
+      "cluster_unit": "seed",
+      "seed_clusters": 10,
+      "paired_mean_difference": -0.0318632848889528,
+      "sample_sd_of_seed_differences": 0.009930057042669301,
+      "standard_error": 0.0031401597550230814,
+      "ci95_lower_t_df9": -0.03896681977092926,
+      "ci95_upper_t_df9": -0.02475975000697634,
+      "critical_value": 2.2621571627409915,
+      "interpretation": "Negative favors slot-aware predictive loss; descriptive paired interval, not a policy effect."
+    },
+    {
+      "metric": "objective_mae_candidate_minus_frozen_snr",
+      "cluster_unit": "seed",
+      "seed_clusters": 10,
+      "paired_mean_difference": -0.8477672614222704,
+      "sample_sd_of_seed_differences": 0.13262060046812071,
+      "standard_error": 0.041938316213845424,
+      "ci95_lower_t_df9": -0.9426383238387175,
+      "ci95_upper_t_df9": -0.7528961990058234,
+      "critical_value": 2.2621571627409915,
+      "interpretation": "Negative favors slot-aware predictive loss; descriptive paired interval, not a policy effect."
+    }
+  ],
+  "sprint8_actual_outcomes_reused": 2132,
+  "new_task_executions": 0,
+  "candidate_seed_derivation": "uint64 from first 8 bytes of SHA256(f'{master_seed}|{scenario_id}|{trajectory_index}')",
+  "predictive_model_validation": {
+    "constant_channel_partial_transfer_matches_transmit_payload": true,
+    "whole_byte_partial_delivery_matches_independent_floor_formula": true,
+    "exact_slot_boundary_completion_matches_transmit_payload": true,
+    "ar_trajectories_reproducible_and_evolving": true,
+    "constant_channel_complete_edge_pipeline_matches_environment": true,
+    "interrupted_uplink_hard_timeout_energy_bytes_and_objective_match_environment": true,
+    "channel_trace_or_future_outcome_passed_to_predictor": false,
+    "constant_channel_rate_bps": 2767545.294909838,
+    "partial_test_delivered_bytes": 86485
+  },
+  "outputs": {
+    "slot_aware_predictor.py": "27b7639c060040216326198f290ae40e3f76f96b2bd87efb2b9d85ad3691f5a9",
+    "evaluate_predictor.py": "b3cc5f4e1f447ba1f79d7f3560597f3081f3ef0175ca67daa242def88994d593",
+    "candidate_predictions.csv": "3bcbf01c1822302c294c7163ff5c68bfb2035918d891c038b48347da526839da",
+    "prediction_comparison.csv": "244857cb10e64169143a799506b4ebb3b5ea5333884a2e1be68d4e9f48afef5b",
+    "calibration_comparison.csv": "1269d16a413effd0e1b0a0883c446bd20581ab50a74e6ad2ef5dce965f3f8c57",
+    "action_ranking_diagnostic.csv": "c81b4dd89381d6bca4a9a8119c859b9f5b73bfc9e6a74c88e9dcc18ed2841694",
+    "sprint9_report.md": "2243fc79b55d5960538e14f67414f6cce5900f4334fac19b892745c6ef2fea70",
+    "prediction_generation_metadata.json": "54475e195f7d84be22c715c81b7d21f23eb38377b6891d78e3672b64cd5f429c"
+  },
+  "source_provenance_note": "Sprint 8 accepted final unique 619-branch artifact reused; Sprint 8 metadata disclosed one duplicate execution attempt across failed/completed runs. No outcomes rerun in Sprint 9."
+}

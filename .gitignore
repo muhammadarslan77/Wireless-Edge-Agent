@@ -21,3 +21,24 @@ results/figures/*
 secrets/
 *.pem
 *.key
+
+# Local campaign data and intermediate recovery files
+/results/stage7_p1_20261118/
+/results/workload_feasibility_sprint2/raw_paired_results.csv
+/results/information_pilot_sprint3/raw_policy_results.csv
+/results/*_sprint*/checkpoints/
+/results/*_sprint*/progress_manifest.json
+/results/*_sprint*/*.partial
+/results/*_sprint*/.running
+
+# Historical artifacts containing absolute workstation paths
+/results/objective_sensitivity_sprint1/sprint1_report.md
+/results/prediction_diagnosis_sprint5/execution_metadata.json
+/results/post_query_counterfactual_sprint6/execution_metadata.json
+/results/expected_cost_diagnosis_sprint7/execution_metadata.json
+/results/edge_prediction_validation_sprint8/execution_metadata.json
+/results/slot_aware_prediction_sprint9/prediction_generation_metadata.json
+/results/slot_aware_policy_sprint10/*metadata.json
+/results/slot_aware_optimization_sprint11/profile_costs.csv
+/results/slot_aware_policy_sprint12/execution_metadata.json
+/results/slot_aware_query_ablation_sprint13/execution_metadata.json

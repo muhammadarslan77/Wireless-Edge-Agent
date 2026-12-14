@@ -4,6 +4,12 @@ This repository contains a reproducible, single-user simulator for studying when
 
 The wireless traces and energy values are simulated. This project has not been validated against a physical radio, measured hardware power, or a real-world wireless dataset. The information-aware agent is a research prototype, not an optimal policy.
 
+## Research results
+
+The [initial-observation benchmark](results/initial_observation_benchmark_sprint18/sprint18_report.md) compares Edge deadline forecasts across 1,200 simulated scenarios and four observation conditions. The [offloading comparison](results/decision_baseline_sprint19/sprint19_report.md) evaluates five decision rules on those same scenarios. A simple rule based on workload and mean channel quality achieved the lowest mean cost. Always Edge met the most deadlines.
+
+The [evidence matrix](results/research_evidence_package_sprint17/evidence_matrix.md) connects earlier experiments to their supporting records. The repository includes the Sprint 14 discovery pairs and Sprint 18 forecasts and outcomes used in the final comparison. Some earlier analyses also require locally archived data, including the Stage 7 P1 campaign and the large Sprint 2 and 3 raw tables. Historical scripts may check for their original source commit. See each report for its run context.
+
 ## System architecture
 
 ```text

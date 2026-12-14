@@ -1,0 +1,22 @@
+commit = "51312105a350894a51c723aa2955798ba58910aa"
+base_config = "configs/default.toml"
+seeds = [401,402,403,404,405,406,407,408,409,410]
+cycles = { A = 4000000000, B = 2000000000 }
+means_db = [0,5,15]
+repetitions = 20
+input_bytes = 65536
+output_bytes = 10000
+deadline_s = 0.75
+horizon_s = 10.0
+prehistory_s = 0.5
+qualities = ["accurate","noisy"]
+ages = ["fresh","outdated"]
+predictive_paths = 128
+quadrature_nodes = 21
+calibration_edges = [0.0,0.2,0.4,0.6,0.8,1.0]
+t975_df9 = 2.2621571628540993
+primary = "Slot minus Frozen Edge deadline Brier; equal profiles, channel means, observation conditions and seeds. Paired Student-t interval across ten seed means."
+secondary = "Slot minus discovery-only profile/channel base rate; component bias is predicted minus realized in weighted objective units. Ties choose Local."
+base_rate = "Sprint 14 verified immediate Edge, discovery seeds 201-205, repetitions 0-9; (successes+1)/(n+2)."
+streams = "SeedSequence([18,seed,profile_index,mean_db,rep,purpose]); purpose 1 channel, 2 observation. The same standard observation-noise draw is scaled across conditions of a scenario. Predictive paths use the independent historical SHA256 stream recipe with decision ID and belief. Sequential single-process timings."
+invariance_fixture_seed = 400

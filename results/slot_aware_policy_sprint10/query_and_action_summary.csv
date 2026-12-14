@@ -1,0 +1,11 @@
+scope,scenario_id,profile,channel,query_cost,observation_quality,observation_age,policy,query_initiated,query_status,action,deadline_met,verifier_passed
+smoke_validation_only,seed-101__profile-A__task-00__channel-poor__query-low__obs-accurate__age-fresh,A,poor,low,accurate,fresh,information_aware_agent,False,not_initiated,edge,True,True
+smoke_validation_only,seed-101__profile-A__task-00__channel-poor__query-low__obs-accurate__age-fresh,A,poor,low,accurate,fresh,slot_aware_information_aware_agent,False,not_initiated,edge,True,True
+smoke_validation_only,seed-101__profile-A__task-00__channel-poor__query-low__obs-accurate__age-fresh,A,poor,low,accurate,fresh,cost_aware_no_query,False,not_initiated,edge,True,True
+smoke_validation_only,seed-101__profile-A__task-00__channel-poor__query-low__obs-accurate__age-fresh,A,poor,low,accurate,fresh,always_edge,False,not_initiated,edge,True,True
+smoke_validation_only,seed-101__profile-A__task-00__channel-poor__query-low__obs-noisy__age-outdated,A,poor,low,noisy,outdated,information_aware_agent,True,success,edge,True,True
+smoke_validation_only,seed-101__profile-A__task-00__channel-poor__query-low__obs-noisy__age-outdated,A,poor,low,noisy,outdated,slot_aware_information_aware_agent,False,not_initiated,edge,True,True
+smoke_validation_only,seed-101__profile-A__task-00__channel-poor__query-low__obs-noisy__age-outdated,A,poor,low,noisy,outdated,cost_aware_no_query,False,not_initiated,edge,True,True
+smoke_validation_only,seed-101__profile-A__task-00__channel-poor__query-low__obs-noisy__age-outdated,A,poor,low,noisy,outdated,always_edge,False,not_initiated,edge,True,True
+smoke_validation_only,smoke-stage6-positive-query-fixture,validation_fixture,validation_fixture,Stage6-positive-query-fixture,fixture,0.5,information_aware_agent,True,success,local,True,True
+smoke_validation_only,smoke-stage6-positive-query-fixture,validation_fixture,validation_fixture,Stage6-positive-query-fixture,fixture,0.5,slot_aware_information_aware_agent,True,success,local,True,True

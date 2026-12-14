@@ -1,0 +1,43 @@
+{
+  "rule_frozen_utc": "2026-12-03T07:34:22.198765+00:00",
+  "rule_sha256": "feca3b7a0edb6f1c92d34c5c6e28c20748acb2701f00f07acaa3c21708c91815",
+  "input_sha256": {
+    "results\\workload_competition_sprint14\\competition_config.toml": "8968097e2bc825a1e14dabf8cf2995e67650860c8989c5c2dca237fc8c6f98f3",
+    "results\\workload_competition_sprint14\\raw_paired_results.csv": "a38ef059532f02972e0c6b647597e9145ce7dc8a21fc79e9cf5da40de6ed6198",
+    "results\\initial_observation_benchmark_sprint18\\benchmark_config.toml": "88e4cc43f88240833ac256502ae50dab2137917c642b02c07bed08567fda776b",
+    "results\\initial_observation_benchmark_sprint18\\initial_predictions.csv": "02d0917b5dbd5b1af6a8e10de3ff64c8de5d0388cc7e9ecb88a06217c4c77a1a",
+    "results\\initial_observation_benchmark_sprint18\\physical_outcomes.csv": "cbb65f662786d3f0a387769eb5fd5954769a0b6276cc474c29c5775af1ef7af1",
+    "results\\initial_observation_benchmark_sprint18\\secondary_decision_comparison.csv": "0586523c7782bb834971a136b3553784c06322b717a617e21dd684f20b0f052d",
+    "results\\initial_observation_benchmark_sprint18\\primary_brier_comparison.csv": "40185634569d9bff166b39050c11d82d34a3cdd1639e2a3caf01f31658149d3a",
+    "results\\workload_competition_sprint14\\execution_metadata.json": "13651ec9eaa08dd41fd66f21cb19b025a6507dff9064746f70c44e70f4eab87e",
+    "results\\initial_observation_benchmark_sprint18\\execution_metadata.json": "43ce18fb94e1ee506b71d7814c1fdf624b4e4a737223b24caa754c3fa0b1bf5c"
+  },
+  "analysis_commit": "51312105a350894a51c723aa2955798ba58910aa",
+  "python": "3.13.14",
+  "freeze_seconds": 0.056301099713891745,
+  "commands": [
+    "python results/decision_baseline_sprint19/analyze_discovery_cost_policy.py --freeze",
+    "python results/decision_baseline_sprint19/analyze_discovery_cost_policy.py --score"
+  ],
+  "freeze_exit_code": 0,
+  "scored_utc": "2026-12-03T07:34:30.509402+00:00",
+  "score_seconds": 0.375622000079602,
+  "score_exit_code": 0,
+  "decisions": 4800,
+  "physical_pairs": 1200,
+  "new_simulations": 0,
+  "new_forecasts": 0,
+  "sprint18_brier": {
+    "base": 0.13279585798816568,
+    "slot": 0.15882256825764973,
+    "frozen": 0.17690910389199896
+  },
+  "analysis_sha256": "d366e2bffc5940c1821dae1c84ae31c8674155c89aede64d01d7ded13f856c83",
+  "objective_win_tolerance": 1e-12,
+  "computation_time": "Discovery: timed dictionary lookup including timer overhead. Slot and Frozen: sealed Sprint 18 prediction times. Always policies: unmeasured fixed actions. All timings excluded from objective.",
+  "output_sha256": {
+    "discovery_cost_policy.csv": "feca3b7a0edb6f1c92d34c5c6e28c20748acb2701f00f07acaa3c21708c91815",
+    "heldout_decision_comparison.csv": "69cfa08c0f900348babbc856b13c91b86a75725b3cd138c6bec5e4f437ee6934",
+    "paired_seed_statistics.csv": "44f18005633807a93634567d7509f338858cafc3552ca3400f99795574651fce"
+  }
+}
